@@ -204,12 +204,10 @@ def do_build():
         elif streak > 0:
             break
 
-    # daily chart: cap at last 45 days so bars stay readable
+    # daily chart: full range since Aug 30 (cap removed Nov 29, 2026 at
+    # his request to see the whole line, not just back to October)
     ddays, dhours = days, hours
     dtitle = "Hours per day — since Aug 30"
-    if len(days) > 45:
-        ddays, dhours = days[-45:], hours[-45:]
-        dtitle = "Hours per day — last 45 days"
     # Axis: month name once at each month boundary, then just the day
     # number ("Sep 23", "24", "25", ...). Full date shows on hover.
     day_labels = []
@@ -219,7 +217,7 @@ def do_build():
         else:
             day_labels.append(d.strftime("%-d"))
     day_full = [d.strftime("%b %-d, %Y") for d in ddays]
-    daily_svg = svg_bars(day_labels, dhours, dtitle, target=6,
+    daily_svg = svg_bars(day_labels, dhours, dtitle, target=4,
                          full_labels=day_full)
 
     weeks = defaultdict(float)
@@ -229,10 +227,10 @@ def do_build():
     week_list = sorted(weeks.items())
     week_labels = [date.fromisoformat(s).strftime("%-m/%-d") for s, _ in week_list]
     weekly_svg = svg_bars(week_labels, [round(v, 1) for _, v in week_list],
-                           "Hours per week (42h = 6h/day)", color="#2f9e4f",
-                           target=42)
+                           "Hours per week (28h = 4h/day)", color="#2f9e4f",
+                           target=28)
 
-    hit6 = sum(1 for h in hours if h >= 6 - 1e-9)
+    hit4 = sum(1 for h in hours if h >= 4 - 1e-9)
 
     md = f"""---
 title: "Study Log"
@@ -246,10 +244,10 @@ Public study hours, for accountability. Totals come from the durations of my pub
 
 <div class="stat-row">
 <div class="stat"><span class="stat-num">{total:.1f}h</span><span class="stat-label">since Aug 30</span></div>
-<div class="stat"><span class="stat-num">{avg:.1f}h</span><span class="stat-label">avg / day (target 6h)</span></div>
+<div class="stat"><span class="stat-num">{avg:.1f}h</span><span class="stat-label">avg / day (target 4h)</span></div>
 <div class="stat"><span class="stat-num">{best:.1f}h</span><span class="stat-label">best day ({best_day})</span></div>
 <div class="stat"><span class="stat-num">{streak}</span><span class="stat-label">day streak</span></div>
-<div class="stat"><span class="stat-num">{hit6}/{ndays}</span><span class="stat-label">days ≥ 6h</span></div>
+<div class="stat"><span class="stat-num">{hit4}/{ndays}</span><span class="stat-label">days ≥ 4h</span></div>
 </div>
 
 {daily_svg}
