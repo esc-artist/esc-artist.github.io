@@ -3,6 +3,10 @@ title: "HTB: Logging"
 date: 2026-11-30
 draft: false
 tags: ["htb", "windows", "active-directory", "shadow-credentials", "pkinit", "protected-users", "dll-hijacking", "wsus", "adcs", "cross-compiling"]
+cover:
+  image: /images/htb-logging-cover.jpg
+  alt: "A towering stack of server logs on a filing cabinet, a forged keycard in the open drawer and a rogue software update box leaning against it, phosphor green on black"
+  relative: false
 ---
 
 Logging. Windows, medium, retired. The chain in one line: credential hunting in SMB share → shadow credential → DLL hijacking → certificate abuse (ESC1-like) → WSUS spoofing.
