@@ -3,6 +3,10 @@ title: "HTB: Principal"
 date: 2026-11-30
 draft: false
 tags: ["htb", "linux", "jwt", "cve-2026-29000", "pac4j", "ssh-certificate-authority", "hydra"]
+cover:
+  image: /images/htb-principal-cover.jpg
+  alt: "A certificate of authorization being signed by a skeleton-key pen beside a forged golden ticket, phosphor green on black"
+  relative: false
 ---
 
 Principal. Linux, medium, retired. The chain in one line: JWT forgery CVE → unsecured SSH CA private key.
