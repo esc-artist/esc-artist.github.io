@@ -57,4 +57,4 @@ Shell as domain admin.
 
 ## What the box actually was
 
-No step in this chain is exotic. Pre-2k account defaults, gMSA reads, targeted Kerberoasting, DPAPI, RBCD — all standard. What made it a hard box was that two of the links misreported themselves: an account that looked absent because it was disabled, and a group that looked inert because its one important edge only renders in a path query, not in any list of what the group can do. The box wasn't hiding techniques. It was hiding the connections between them.
+No step in this chain is exotic. Pre-2k account defaults, gMSA reads, targeted Kerberoasting, DPAPI, RBCD — all standard. What made it a hard box was that two of the links misreported themselves: an account that looked useless because it was disabled — a disabled account can't be targeted Kerberoasted — and a group that looked inert because its one important edge only renders in a path query, not in any list of what the group can do. The box wasn't hiding techniques. It was hiding the connections between them.
