@@ -3,6 +3,10 @@ title: "HTB: Vintage"
 date: 2026-12-03
 draft: false
 tags: ["htb", "windows", "active-directory", "kerberos", "gmsa", "kerberoasting", "dpapi", "rbcd", "bloodhound"]
+cover:
+  image: /images/htb-vintage-cover.jpg
+  alt: "A three-headed dog guarding the door of an old wine cellar, one bottle on the rack bearing a glowing service ticket, phosphor green on black"
+  relative: false
 ---
 
 Vintage. Windows, hard. The chain in one line: given creds → a pre-Windows 2000 computer account whose password is its own name → ReadGMSA over a gMSA → GenericWrite over ServiceManagers → GenericAll over three service accounts → a targeted Kerberoast that only worked after un-disabling the account → a password spray → user shell → DPAPI decryption → a group that looked like it did nothing → an RBCD edge that only showed up in a BloodHound path query → domain admin.
