@@ -197,11 +197,14 @@ def do_build():
     avg = round(total / ndays, 1)
     best = max(hours)
     best_day = days[hours.index(best)].strftime("%a %-m/%-d")
+    # Streak counts back from yesterday if today has no hours yet (today
+    # is still in progress); a zero yesterday breaks the streak.
+    streak_hours = hours[:-1] if hours and hours[-1] == 0 else hours
     streak = 0
-    for h in reversed(hours):
+    for h in reversed(streak_hours):
         if h > 0:
             streak += 1
-        elif streak > 0:
+        else:
             break
 
     # daily chart: full range since Aug 30 (cap removed Nov 29, 2026 at
