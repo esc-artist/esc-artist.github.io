@@ -32,3 +32,7 @@ There was another PoC for the same CVE, called TrustedDpx. I avoided it for a wh
 After no luck with the arbitrary file write for a while, I caved, transferred the file, and tried TrustedDpx, which adds a desired user to Administrators. I wasn't really expecting it to work, but it did. It added sarah to Administrators.
 
 Shell as an Administrator. Root flag owned.
+
+## Summary
+
+I understand why this box was user-rated on the easier side of medium — it just relied on a couple PoCs. But boxes like this are often, at least for me, the ones that take the longest. The trick isn't something internal to the box, requiring clever thinking. On the contrary, it relies primarily on research and cataloging CVEs. That is, it is the kind of box where the challenge is FINDING the exploit(s), not the exploitation itself.
